@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cozy Corner Cafe | POS</title>
+<style>
+:root{--ink:#302820;--muted:#887c70;--cream:#f8f4ed;--paper:#fffdf9;--brown:#76543c;--gold:#c6a477;--line:#e9dfd2;--green:#47745a;--red:#a84c42}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:15px/1.45 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer;border:0;border-radius:10px;padding:10px 14px;background:var(--brown);color:white;font-weight:650}button:hover{filter:brightness(1.08)}button.secondary{background:#eee5d9;color:var(--ink)}button.danger{background:#f5e5e2;color:var(--red)}button.small{padding:6px 9px;font-size:12px}
+header{height:72px;background:var(--paper);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 28px;position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:12px}.mark{width:42px;height:42px;border-radius:50%;background:var(--brown);color:#fff;display:grid;place-items:center;font-family:Georgia,serif;font-size:23px}.brand strong{display:block;font: bold 20px Georgia,serif;letter-spacing:.2px}.brand small{color:var(--muted);letter-spacing:2px;text-transform:uppercase;font-size:9px}
+.topright{color:var(--muted);font-size:13px}
+.layout{display:grid;grid-template-columns:210px 1fr;min-height:calc(100vh - 72px)}aside{padding:24px 14px;background:#f1e9de;border-right:1px solid var(--line)}.navlabel{font-size:10px;text-transform:uppercase;letter-spacing:1.5px;color:var(--muted);padding:0 12px;margin:10px 0}.nav{width:100%;text-align:left;background:transparent;color:var(--ink);margin:3px 0;font-weight:550}.nav.active,.nav:hover{background:#fffaf3;color:var(--brown)}main{padding:28px;max-width:1500px;width:100%;margin:auto}.page{display:none}.page.active{display:block}.heading{display:flex;align-items:flex-end;justify-content:space-between;gap:15px;margin-bottom:22px}.heading h1{font: bold 29px Georgia,serif;margin:0}.heading p{color:var(--muted);margin:5px 0 0}.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:22px}.card,.panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px}.metric small{color:var(--muted)}.metric strong{display:block;font: bold 25px Georgia,serif;margin-top:8px}.metric span{font-size:12px;color:var(--muted)}.panel h2{font: bold 19px Georgia,serif;margin:0 0 14px}.posgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(310px,.9fr);gap:16px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}.tabs button{background:#eee5d9;color:var(--ink)}.tabs button.active{background:var(--brown);color:#fff}.items{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}.item{border:1px solid var(--line);background:white;border-radius:13px;padding:14px;text-align:left;color:var(--ink);min-height:106px}.item:hover{border-color:var(--gold);background:#fffaf3}.item b{display:block;font-size:14px}.item small{display:block;color:var(--muted);margin-top:8px}.item .price{font-weight:750;color:var(--brown);margin-top:10px}.combo-tag{font-size:9px!important;letter-spacing:1px;color:var(--green)!important;text-transform:uppercase}.carthead{display:flex;justify-content:space-between;align-items:center}.cartlines{min-height:160px;max-height:330px;overflow:auto}.cartline{display:grid;grid-template-columns:1fr auto;gap:8px;padding:12px 0;border-bottom:1px solid var(--line)}.cartline small{display:block;color:var(--muted)}.qty{display:flex;align-items:center;gap:7px}.qty button{padding:3px 8px;background:#eee5d9;color:var(--ink)}.totals{border-top:1px solid var(--line);padding-top:12px;margin-top:10px}.totalrow{display:flex;justify-content:space-between;margin:7px 0}.grand{font-size:20px;font-weight:800}.field{display:flex;flex-direction:column;gap:5px;margin:10px 0}.field label{font-size:12px;color:var(--muted);font-weight:650}.field input,.field select{border:1px solid var(--line);background:white;padding:10px;border-radius:9px;color:var(--ink);width:100%}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.full{width:100%}table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;padding:12px 9px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.6px}td input{width:100px;padding:7px;border:1px solid var(--line);border-radius:7px}.pill{background:#e8efe8;color:var(--green);padding:4px 8px;border-radius:20px;font-size:11px}.muted{color:var(--muted)}.empty{text-align:center;color:var(--muted);padding:32px}.sectionbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:18px 0 10px}.sectionbar h2{margin:0;font: bold 19px Georgia,serif}.receipt{max-width:420px;margin:auto;background:white;border:1px dashed #c9bba9;padding:24px;font-family:ui-monospace,monospace}.receipt h2{text-align:center;font-family:Georgia,serif}.receipt p{text-align:center;color:#777;font-size:12px}.receipt hr{border:0;border-top:1px dashed #bbb;margin:14px 0}.receiptline{display:flex;justify-content:space-between;margin:8px 0;font-size:13px}
+@media(max-width:950px){.cards{grid-template-columns:repeat(2,1fr)}.posgrid{grid-template-columns:1fr}}@media(max-width:650px){header{padding:0 14px}.layout{grid-template-columns:1fr}aside{display:flex;overflow:auto;padding:8px;gap:5px;border-right:0;border-bottom:1px solid var(--line)}.navlabel{display:none}.nav{white-space:nowrap;width:auto;padding:9px 12px}main{padding:17px}.items{grid-template-columns:repeat(2,1fr)}.cards{gap:8px}.card{padding:12px}.heading h1{font-size:24px}}
+@media print{header,aside,.no-print{display:none!important}.layout{display:block}main{padding:0}.page{display:none!important}#receiptPage{display:block!important}.receipt{border:0}}
+</style></head>
+<body>
+<header><div class="brand"><div class="mark">C</div><div><strong>Cozy Corner Cafe</strong><small>Good food. Cozy moments.</small></div></div><div class="topright" id="today"></div></header>
+<div class="layout">
+<aside>
+<div class="navlabel">Workspace</div>
+<button class="nav active" data-page="dashboard">⌂ &nbsp; Dashboard</button>
+<button class="nav" data-page="pos">▣ &nbsp; Point of Sale</button>
+<div class="navlabel">Management</div>
+<button class="nav" data-page="menu">☷ &nbsp; Menu & Pricing</button>
+<button class="nav" data-page="transactions">↺ &nbsp; Transactions</button>
+<button class="nav" data-page="reports">▤ &nbsp; Sales Reports</button>
+</aside>
+<main>
+<section id="dashboard" class="page active">
+<div class="heading"><div><h1>Welcome to Cozy Corner</h1><p>Your cafe overview at a glance.</p></div><button onclick="showPage('pos')">＋ New Order</button></div>
+<div class="cards">
+<div class="card metric"><small>Today's Sales</small><strong id="dSales">₱0.00</strong><span id="dCount">0 transactions</span></div>
+<div class="card metric"><small>All-time Sales</small><strong id="allSales">₱0.00</strong><span>Completed orders</span></div>
+<div class="card metric"><small>Orders Completed</small><strong id="allOrders">0</strong><span>Recorded transactions</span></div>
+<div class="card metric"><small>Menu Items</small><strong id="menuCount">0</strong><span>Food, drinks and combos</span></div>
+</div>
+<div class="panel"><h2>Recent Transactions</h2><div id="recent"></div></div>
+</section>
+<section id="pos" class="page">
+<div class="heading"><div><h1>Point of Sale</h1><p>Select a combo or order individual items.</p></div><span class="pill">Prices in PHP (₱)</span></div>
+<div class="posgrid">
+<div class="panel"><div class="tabs"><button class="active" data-cat="All">All</button><button data-cat="Combos">Combos</button><button data-cat="Food">Food</button><button data-cat="Drinks">Drinks</button></div><div class="items" id="posItems"></div></div>
+<div class="panel">
+<div class="carthead"><h2>Current Order</h2><button class="small secondary" onclick="clearCart()">Clear</button></div>
+<div class="field"><label>Customer name (optional)</label><input id="customer" placeholder="Walk-in customer"></div>
+<div class="cartlines" id="cartLines"><div class="empty">Your order is empty.</div></div>
+<div class="totals"><div class="totalrow"><span>Subtotal</span><b id="subtotal">₱0.00</b></div><div class="totalrow grand"><span>Total</span><span id="total">₱0.00</span></div></div>
+<div class="field"><label>Cash received (₱)</label><input id="cash" type="number" min="0" step=".01" placeholder="Enter amount received" oninput="updateChange()"></div>
+<div class="totalrow"><span>Change</span><b id="change">₱0.00</b></div>
+<button class="full" onclick="checkout()">Complete Payment & Create Receipt</button>
+</div></div>
+</section>
+<section id="menu" class="page">
+<div class="heading"><div><h1>Menu & Pricing</h1><p>Edit individual item prices anytime. Combo prices are also editable.</p></div><button onclick="resetMenu()" class="secondary">Restore default menu</button></div>
+<div class="panel"><div class="muted" style="font-size:13px;margin-bottom:12px">Changes save automatically on this browser. Combo prices are set to ₱450 by default; edit them below whenever needed.</div><div id="menuTable"></div></div>
+</section>
+<section id="transactions" class="page">
+<div class="heading"><div><h1>Transactions</h1><p>Review completed orders and print receipts.</p></div><button class="secondary" onclick="exportCSV()">Export CSV</button></div>
+<div class="panel"><div id="transactionsTable"></div></div>
+</section>
+<section id="reports" class="page">
+<div class="heading"><div><h1>Sales Reports</h1><p>Sales totals calculated from completed transactions.</p></div></div>
+<div class="cards"><div class="card metric"><small>Total Revenue</small><strong id="rRevenue">₱0.00</strong></div><div class="card metric"><small>Orders</small><strong id="rOrders">0</strong></div><div class="card metric"><small>Average Order</small><strong id="rAverage">₱0.00</strong></div><div class="card metric"><small>Today's Revenue</small><strong id="rToday">₱0.00</strong></div></div>
+<div class="panel"><h2>Revenue by Date</h2><div id="dailyReport"></div></div>
+</section>
+<section id="receiptPage" class="page"><div class="heading no-print"><div><h1>Receipt</h1><p>Order completed successfully.</p></div><button onclick="showPage('pos')">＋ New Order</button></div><div id="receiptContent"></div><div class="actions no-print" style="justify-content:center"><button onclick="window.print()">Print Receipt</button><button class="secondary" onclick="showPage('transactions')">View Transactions</button></div></section>
+</main></div>
+<script>
+const defaults=[
+{id:'f1',name:'Cozy Chicken',cat:'Food',price:0},{id:'f2',name:'Sozzy Breads',cat:'Food',price:0},{id:'f3',name:'Cozy Steak',cat:'Food',price:0},{id:'f4',name:'Yummy Pasta',cat:'Food',price:0},{id:'f5',name:'French Fries',cat:'Food',price:0},{id:'f6',name:'Hash Brown',cat:'Food',price:0},{id:'f7',name:'Pancakes',cat:'Food',price:0},{id:'f8',name:'Sandwiches',cat:'Food',price:0},{id:'f9',name:'Salad',cat:'Food',price:0},
+{id:'d1',name:'Dr. Pepper Soda',cat:'Drinks',price:0},{id:'d2',name:'Coffee',cat:'Drinks',price:0},{id:'d3',name:'Milktea',cat:'Drinks',price:0},{id:'d4',name:'Smoothies',cat:'Drinks',price:0},
+{id:'c1',name:'Combo 1 — Sandwich Set',cat:'Combos',price:450,desc:'Sandwich + Fries + Iced Coffee + Dr Pepper'},
+{id:'c2',name:'Combo 2 — Salad Set',cat:'Combos',price:450,desc:'Salad + Hashbrown + Iced Coffee + Smoothie'},
+{id:'c3',name:'Combo 3 — Chicken Set',cat:'Combos',price:450,desc:'Chicken + Fries + Dr Pepper + Milktea'},
+{id:'c4',name:'Combo 4 — Pasta Set',cat:'Combos',price:450,desc:'Pasta + Fries + Berry Smoothie + Coffee'},
+{id:'c5',name:'Combo 5 — Pancake Set',cat:'Combos',price:450,desc:'Pancakes + Hash browns + Smoothie + Coffee'},
+{id:'c6',name:'Combo 6 — Sozzy Bread Set',cat:'Combos',price:450,desc:'Sozzy Bread + Hash brown + Milktea + Dr Pepper'},
+{id:'c7',name:'Combo 7 — Steak Set',cat:'Combos',price:450,desc:'Steak + Hashbrown + Dr Pepper + Coffee'}
+];
+let menu=load('cozy_menu',defaults),orders=load('cozy_orders',[]),cart=[],activeCat='All',lastReceipt=null;
+function load(k,f){try{return JSON.parse(localStorage.getItem(k))??f}catch(e){return f}}
+function save(){localStorage.setItem('cozy_menu',JSON.stringify(menu));localStorage.setItem('cozy_orders',JSON.stringify(orders))}
+const peso=n=>'₱'+Number(n||0).toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav').forEach(b=>b.classList.toggle('active',b.dataset.page===id));if(id==='dashboard')renderDashboard();if(id==='menu')renderMenu();if(id==='transactions')renderTransactions();if(id==='reports')renderReports();window.scrollTo(0,0)}
+document.querySelectorAll('.nav').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active'));b.classList.add('active');activeCat=b.dataset.cat;renderPos()});
+function renderPos(){let list=menu.filter(x=>activeCat==='All'||x.cat===activeCat);document.getElementById('posItems').innerHTML=list.map(x=>`<button class="item" onclick="addCart('${x.id}')">${x.cat==='Combos'?'<small class="combo-tag">Cafe combo</small>':''}<b>${esc(x.name)}</b>${x.desc?`<small>${esc(x.desc)}</small>`:''}<div class="price">${Number(x.price)>0?peso(x.price):'Set price in Menu'}</div></button>`).join('')}
+function addCart(id){let p=menu.find(x=>x.id===id);if(!p)return;if(!(Number(p.price)>0)){alert('Please set a price for '+p.name+' in Menu & Pricing first.');return}let line=cart.find(x=>x.id===id);if(line)line.qty++;else cart.push({id:p.id,name:p.name,price:Number(p.price),qty:1});renderCart()}
+function renderCart(){let el=document.getElementById('cartLines');el.innerHTML=cart.length?cart.map(x=>`<div class="cartline"><div><b>${esc(x.name)}</b><small>${peso(x.price)} each · ${peso(x.price*x.qty)}</small></div><div class="qty"><button onclick="qty('${x.id}',-1)">−</button><b>${x.qty}</b><button onclick="qty('${x.id}',1)">+</button></div></div>`).join(''):'<div class="empty">Your order is empty.</div>';let total=cart.reduce((s,x)=>s+x.price*x.qty,0);document.getElementById('subtotal').textContent=peso(total);document.getElementById('total').textContent=peso(total);updateChange()}
+function qty(id,n){let x=cart.find(x=>x.id===id);if(!x)return;x.qty+=n;if(x.qty<=0)cart=cart.filter(y=>y.id!==id);renderCart()}
+function clearCart(){cart=[];renderCart();document.getElementById('cash').value='';document.getElementById('customer').value=''}
+function updateChange(){let total=cart.reduce((s,x)=>s+x.price*x.qty,0),cash=Number(document.getElementById('cash').value||0);document.getElementById('change').textContent=peso(Math.max(0,cash-total))}
+function checkout(){if(!cart.length){alert('Please add items to the order first.');return}let total=cart.reduce((s,x)=>s+x.price*x.qty,0),cash=Number(document.getElementById('cash').value||0);if(cash<total){alert('Cash received must be equal to or greater than the total.');return}let order={id:'CC-'+Date.now().toString().slice(-8),date:new Date().toISOString(),customer:document.getElementById('customer').value.trim()||'Walk-in customer',items:cart.map(x=>({...x})),total,cash,change:cash-total};orders.unshift(order);save();lastReceipt=order;cart=[];document.getElementById('cash').value='';document.getElementById('customer').value='';renderCart();showReceipt(order);showPage('receiptPage')}
+function showReceipt(o){document.getElementById('receiptContent').innerHTML=`<div class="receipt"><h2>Cozy Corner Cafe</h2><p>Good food. Cozy moments.</p><hr><div class="receiptline"><span>Receipt</span><b>${esc(o.id)}</b></div><div class="receiptline"><span>Date</span><span>${new Date(o.date).toLocaleString()}</span></div><div class="receiptline"><span>Customer</span><span>${esc(o.customer)}</span></div><hr>${o.items.map(x=>`<div class="receiptline"><span>${esc(x.name)} × ${x.qty}</span><b>${peso(x.price*x.qty)}</b></div>`).join('')}<hr><div class="receiptline"><b>TOTAL</b><b>${peso(o.total)}</b></div><div class="receiptline"><span>Cash</span><span>${peso(o.cash)}</span></div><div class="receiptline"><span>Change</span><span>${peso(o.change)}</span></div><hr><p>Thank you for visiting Cozy Corner Cafe!</p></div>`}
+function renderMenu(){let cats=['Food','Drinks','Combos'];document.getElementById('menuTable').innerHTML=cats.map(cat=>`<div class="sectionbar"><h2>${cat}</h2><span class="muted">${menu.filter(x=>x.cat===cat).length} items</span></div><table><thead><tr><th>Item</th>${cat==='Combos'?'<th>Included items</th>':''}<th>Price (₱)</th><th>Status</th></tr></thead><tbody>${menu.filter(x=>x.cat===cat).map(x=>`<tr><td><b>${esc(x.name)}</b></td>${cat==='Combos'?`<td class="muted">${esc(x.desc)}</td>`:''}<td><input type="number" min="0" step=".01" value="${x.price}" onchange="setPrice('${x.id}',this.value)" aria-label="Price for ${esc(x.name)}"></td><td>${Number(x.price)>0?'<span class="pill">Available</span>':'<span class="muted">Price not set</span>'}</td></tr>`).join('')}</tbody></table>`).join('')}
+function setPrice(id,v){let n=Number(v);if(!Number.isFinite(n)||n<0){alert('Enter a valid price.');renderMenu();return}let x=menu.find(x=>x.id===id);if(x)x.price=n;save();renderMenu();renderPos();renderDashboard()}
+function resetMenu(){if(!confirm('Restore the default menu and combo prices? Individual food and drink prices will return to ₱0.'))return;menu=defaults.map(x=>({...x}));save();renderMenu();renderPos();renderDashboard()}
+function renderTransactions(){let el=document.getElementById('transactionsTable');el.innerHTML=orders.length?`<table><thead><tr><th>Receipt</th><th>Date</th><th>Customer</th><th>Items</th><th>Total</th><th></th></tr></thead><tbody>${orders.map((o,i)=>`<tr><td><b>${esc(o.id)}</b></td><td>${new Date(o.date).toLocaleString()}</td><td>${esc(o.customer)}</td><td>${o.items.reduce((s,x)=>s+x.qty,0)}</td><td><b>${peso(o.total)}</b></td><td><button class="small secondary" onclick="showReceiptByIndex(${i})">Receipt</button></td></tr>`).join('')}</tbody></table>`:'<div class="empty">No completed transactions yet.</div>'}
+function showReceiptByIndex(i){showReceipt(orders[i]);showPage('receiptPage')}
+function renderDashboard(){let today=new Date().toDateString(),todays=orders.filter(o=>new Date(o.date).toDateString()===today),sum=a=>a.reduce((s,o)=>s+o.total,0);document.getElementById('dSales').textContent=peso(sum(todays));document.getElementById('dCount').textContent=todays.length+' transactions';document.getElementById('allSales').textContent=peso(sum(orders));document.getElementById('allOrders').textContent=orders.length;document.getElementById('menuCount').textContent=menu.length;document.getElementById('recent').innerHTML=orders.length?`<table><thead><tr><th>Receipt</th><th>Customer</th><th>Date</th><th>Total</th></tr></thead><tbody>${orders.slice(0,5).map(o=>`<tr><td>${esc(o.id)}</td><td>${esc(o.customer)}</td><td>${new Date(o.date).toLocaleString()}</td><td><b>${peso(o.total)}</b></td></tr>`).join('')}</tbody></table>`:'<div class="empty">Your completed orders will appear here.</div>'}
+function renderReports(){let today=new Date().toDateString(),sum=a=>a.reduce((s,o)=>s+o.total,0),todays=orders.filter(o=>new Date(o.date).toDateString()===today);document.getElementById('rRevenue').textContent=peso(sum(orders));document.getElementById('rOrders').textContent=orders.length;document.getElementById('rAverage').textContent=peso(orders.length?sum(orders)/orders.length:0);document.getElementById('rToday').textContent=peso(sum(todays));let map={};orders.forEach(o=>{let d=new Date(o.date).toLocaleDateString();map[d]=(map[d]||0)+o.total});let rows=Object.entries(map);document.getElementById('dailyReport').innerHTML=rows.length?`<table><thead><tr><th>Date</th><th>Revenue</th></tr></thead><tbody>${rows.map(([d,v])=>`<tr><td>${d}</td><td><b>${peso(v)}</b></td></tr>`).join('')}</tbody></table>`:'<div class="empty">No sales data yet.</div>'}
+function exportCSV(){if(!orders.length){alert('No transactions to export.');return}let rows=[['Receipt','Date','Customer','Items','Total','Cash','Change']];orders.forEach(o=>rows.push([o.id,new Date(o.date).toLocaleString(),o.customer,o.items.map(x=>`${x.name} x${x.qty}`).join('; '),o.total,o.cash,o.change]));let csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n'),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='cozy-corner-transactions.csv';a.click();URL.revokeObjectURL(a.href)}
+document.getElementById('today').textContent=new Date().toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric',year:'numeric'});
+renderPos();renderCart();renderDashboard();
+</script></body></html>
