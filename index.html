@@ -123,7 +123,8 @@ const defaults=[
 {id:'c7',name:'Combo 7 — Steak Set',cat:'Combos',price:450,desc:'Steak + Hashbrown + Dr Pepper + Coffee'}
  ];
 // Demo credentials are stored in this front-end file. This is a basic staff gate, not secure server authentication.
-const ACCOUNTS={admin:{password:'C0zy!Owner#4827',role:'admin',label:'Owner / Admin'},cashier:{password:'Cafe!Till#7391',role:'cashier',label:'Cashier'}};\n// Separate approval-only credentials. This account is intentionally NOT included in ACCOUNTS, so it cannot log in to the POS.\nconst PRICE_APPROVAL={username:'price.manager',password:'CC!Approve#6284'};
+const ACCOUNTS={admin:{password:'C0zy!Owner#4827',role:'admin',label:'Owner / Admin'},cashier:{password:'Cafe!Till#7391',role:'cashier',label:'Cashier'}};
+// Separate approval-only credentials. This account is intentionally NOT included in ACCOUNTS, so it cannot log in to the POS.\nconst PRICE_APPROVAL={username:'price.manager',password:'CC!Approve#6284'};
 let currentUser=null;
 function login(){const username=document.getElementById('loginUser').value.trim().toLowerCase(),password=document.getElementById('loginPass').value,account=ACCOUNTS[username];if(!account||account.password!==password){document.getElementById('loginError').textContent='Incorrect username or password.';return}currentUser={username,role:account.role,label:account.label};sessionStorage.setItem('cozy_session',JSON.stringify(currentUser));applyAccess();document.getElementById('loginScreen').classList.add('app-hidden');document.getElementById('appShell').classList.remove('app-hidden');showPage(account.role==='admin'?'dashboard':'pos');}
 function logout(){sessionStorage.removeItem('cozy_session');currentUser=null;document.getElementById('appShell').classList.add('app-hidden');document.getElementById('loginScreen').classList.remove('app-hidden');document.getElementById('loginPass').value='';document.getElementById('loginError').textContent='';}
